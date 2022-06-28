@@ -6,4 +6,4 @@ Welcome to the LevelTools wiki! I'll try my best to explain how to use the plugi
 - [Commands](https://github.com/byteful/LevelTools/wiki/Commands)
 - [Triggers](https://github.com/byteful/LevelTools/wiki/Triggers)
 - [Permissions](https://github.com/byteful/LevelTools/wiki/Permissions)
-- [Placeholders](https://github.com/byteful/LevelTools/wiki/Placeholders)
+- [Placeholders](https://github.com/byteful/LevelTools/wiki/Placeholders-(PAPI))
