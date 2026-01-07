@@ -9,6 +9,7 @@ Welcome to the LevelTools wiki! This wiki contains detailed documentation for al
 - [Reward Profiles](Reward-Profiles)
 - [Display Profiles](Display-Profiles)
 - [Item Profiles](Item-Profiles)
+- [Developer API](Developer-API)
 
 ## Overview
 
