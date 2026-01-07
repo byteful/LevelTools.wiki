@@ -30,6 +30,13 @@ public class MyPlugin extends JavaPlugin{
     public void onEnable() {
         LevelToolsAPI.registerTrigger(new CropHarvestTrigger());
         registerProfiles();
+
+        Player player = Bukkit.getPlayerExact("byteful");
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        LevelToolsItem tool = LevelToolsUtil.createLevelToolsItem(hand);
+        tool.setLevel(6);
+        tool.setXp(70);
+        player.getInventory().setItemInMainHand(tool.getItemStack());
     }
 
     private void registerProfiles() {
