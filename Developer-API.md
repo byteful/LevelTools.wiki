@@ -24,24 +24,12 @@ LevelTools provides a developer API for external plugins to:
 ### Quick Example
 
 ```java
-public class MyPlugin extends JavaPlugin implements Listener {
+public class MyPlugin extends JavaPlugin{
 
     @Override
     public void onEnable() {
-        getServer().getPluginManager().registerEvents(this, this);
-    }
-
-    @EventHandler
-    public void onLevelToolsLoad(LevelToolsLoadEvent event) {
-        if (event.getPhase() == LevelToolsLoadEvent.LoadPhase.PRE_LOAD) {
-            // Register custom triggers here
-            LevelToolsAPI.registerTrigger(new CropHarvestTrigger());
-        }
-
-        if (event.getPhase() == LevelToolsLoadEvent.LoadPhase.POST_PROFILES) {
-            // Register profiles here
-            registerProfiles();
-        }
+        LevelToolsAPI.registerTrigger(new CropHarvestTrigger());
+        registerProfiles();
     }
 
     private void registerProfiles() {
@@ -124,41 +112,16 @@ dependencies {
 
 ## Load Event
 
-LevelTools fires `LevelToolsLoadEvent` at various lifecycle phases. Listen to this event to register your triggers and profiles at the right time.
+LevelTools fires `LevelToolsLoadEvent` at various lifecycle phases.
 
 ### Load Phases
 
-| Phase | Description | What to Register |
-|-------|-------------|------------------|
-| `PRE_LOAD` | Before default triggers are registered | Custom triggers |
-| `POST_TRIGGERS` | After triggers, before profiles | - |
-| `POST_PROFILES` | After config profiles are loaded | Custom profiles |
-| `COMPLETE` | Everything is ready | - |
-
-### Example Listener
-
-```java
-@EventHandler
-public void onLevelToolsLoad(LevelToolsLoadEvent event) {
-    switch (event.getPhase()) {
-        case PRE_LOAD:
-            // Register custom triggers
-            event.getTriggerRegistry().register(new MyCustomTrigger());
-            break;
-
-        case POST_PROFILES:
-            // Register custom profiles (config profiles are loaded, can reference them)
-            event.getProfileManager().registerTriggerProfile(myTriggerProfile);
-            event.getProfileManager().registerItemProfile(myItemProfile);
-            break;
-
-        case COMPLETE:
-            // LevelTools is fully loaded
-            getLogger().info("LevelTools integration ready!");
-            break;
-    }
-}
-```
+| Phase | Description |
+|-------|-------------|
+| `PRE_LOAD` | Before default triggers are registered |
+| `POST_TRIGGERS` | After triggers, before profiles |
+| `POST_PROFILES` | After config profiles are loaded |
+| `COMPLETE` | Everything is ready |
 
 ### Important Notes
 
@@ -227,15 +190,9 @@ public class CropHarvestTrigger extends AbstractTrigger {
 
 ### Registering the Trigger
 
-Register during `PRE_LOAD` phase:
-
 ```java
-@EventHandler
-public void onLevelToolsLoad(LevelToolsLoadEvent event) {
-    if (event.getPhase() == LevelToolsLoadEvent.LoadPhase.PRE_LOAD) {
-        LevelToolsAPI.registerTrigger(new CropHarvestTrigger());
-    }
-}
+// Make sure LevelTools is enabled!
+LevelToolsAPI.registerTrigger(new CropHarvestTrigger());
 ```
 
 ### TriggerContext
