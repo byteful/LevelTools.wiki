@@ -38,6 +38,7 @@ profiles:
 | `RIGHT_CLICK` | XP on right click | N/A |
 | `LEFT_CLICK` | XP on left click | N/A |
 | `CONSUME` | XP when consuming item | N/A |
+| `FARMING` | XP when tilling soil and breaking plants | Block material |
 
 ## XP Modifier
 
@@ -158,7 +159,7 @@ fishing:
 
 ## Creating Custom Profiles
 
-Example: Hoe trigger for farming
+Example: Hoe trigger for farming (THIS IS NOW OUTDATED, BUT EXAMPLE IS STILL USEFUL. FARMING TRIGGER TYPE IS MORE USEFUL.)
 
 ```yaml
 profiles:
