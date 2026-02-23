@@ -16,7 +16,8 @@ profiles:
     materials:
       - DIAMOND_PICKAXE
       - IRON_PICKAXE
-    trigger_profile: block_mining
+    trigger_profiles: # Order of application is top to bottom
+      - block_mining
     reward_profile: tools
     display_profile: default
     max_level: 100
@@ -27,7 +28,7 @@ profiles:
 | Option | Description | Required |
 |--------|-------------|----------|
 | `materials` | List of item materials | Yes |
-| `trigger_profile` | ID from trigger_profiles.yml | Yes |
+| `trigger_profiles` | IDs from trigger_profiles.yml | Yes (at least one) |
 | `reward_profile` | ID from reward_profiles.yml | Yes |
 | `display_profile` | ID from display_profiles.yml | Yes |
 | `max_level` | Maximum level for these items | Yes |
@@ -62,7 +63,8 @@ pickaxes:
     - GOLDEN_PICKAXE
     - DIAMOND_PICKAXE
     - NETHERITE_PICKAXE
-  trigger_profile: block_mining
+  trigger_profiles: 
+    - block_mining
   reward_profile: tools
   display_profile: default
   max_level: 100
@@ -79,7 +81,8 @@ axes:
     - GOLDEN_AXE
     - DIAMOND_AXE
     - NETHERITE_AXE
-  trigger_profile: block_mining
+  trigger_profiles: 
+    - block_mining
   reward_profile: tools
   display_profile: default
   max_level: 100
@@ -96,7 +99,8 @@ shovels:
     - GOLDEN_SHOVEL
     - DIAMOND_SHOVEL
     - NETHERITE_SHOVEL
-  trigger_profile: block_mining
+  trigger_profiles: 
+    - block_mining
   reward_profile: tools
   display_profile: default
   max_level: 100
@@ -113,7 +117,8 @@ swords:
     - GOLDEN_SWORD
     - DIAMOND_SWORD
     - NETHERITE_SWORD
-  trigger_profile: combat
+  trigger_profiles: 
+    - combat
   reward_profile: swords
   display_profile: default
   max_level: 100
@@ -126,7 +131,8 @@ bows:
   materials:
     - BOW
     - CROSSBOW
-  trigger_profile: combat
+  trigger_profiles: 
+    - combat
   reward_profile: bows
   display_profile: default
   max_level: 100
@@ -138,7 +144,8 @@ bows:
 fishing_rods:
   materials:
     - FISHING_ROD
-  trigger_profile: fishing
+  trigger_profiles: 
+    - fishing
   reward_profile: fishing_rods
   display_profile: default
   max_level: 50
@@ -157,7 +164,8 @@ profiles:
       - IRON_PICKAXE
       - GOLDEN_PICKAXE
       - DIAMOND_PICKAXE
-    trigger_profile: block_mining
+    trigger_profiles: 
+      - block_mining
     reward_profile: tools
     display_profile: default
     max_level: 100
@@ -169,7 +177,7 @@ profiles:
     max_level: 150  # Override max level
 ```
 
-The `netherite_pickaxes` profile inherits `trigger_profile`, `reward_profile`, and `display_profile` from `pickaxes`, but has its own materials and max level.
+The `netherite_pickaxes` profile inherits `trigger_profiles`, `reward_profile`, and `display_profile` from `pickaxes`, but has its own materials and max level.
 
 ## Custom XP Formula
 
@@ -179,7 +187,8 @@ Override the global `level_xp_formula` for specific item types:
 legendary_swords:
   materials:
     - NETHERITE_SWORD
-  trigger_profile: combat
+  trigger_profiles: 
+    - combat
   reward_profile: swords
   display_profile: default
   max_level: 200
@@ -236,7 +245,8 @@ profiles:
       - GOLDEN_HOE
       - DIAMOND_HOE
       - NETHERITE_HOE
-    trigger_profile: farming
+    trigger_profiles: 
+      - farming
     reward_profile: hoes
     display_profile: default
     max_level: 50
@@ -249,7 +259,8 @@ profiles:
   tridents:
     materials:
       - TRIDENT
-    trigger_profile: combat
+    trigger_profiles: 
+      - combat
     reward_profile: tridents  # Create in reward_profiles.yml
     display_profile: default
     max_level: 75
@@ -262,7 +273,8 @@ profiles:
   shields:
     materials:
       - SHIELD
-    trigger_profile: right_click_block  # Custom trigger
+    trigger_profiles: 
+      - right_click_block  # Custom trigger
     reward_profile: shields
     display_profile: minimal
     max_level: 30
