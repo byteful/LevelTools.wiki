@@ -14,6 +14,9 @@ plugins/LevelTools/trigger_profiles.yml
 profiles:
   profile_id:
     type: BLOCK_BREAK  # Trigger type
+    slots: # Applicable slots
+      - HAND
+      - OFF_HAND
     xp_modifier:       # XP amounts
       default:
         min: 1.0
@@ -39,6 +42,7 @@ profiles:
 | `LEFT_CLICK` | XP on left click | N/A |
 | `CONSUME` | XP when consuming item | N/A |
 | `FARMING` | XP when tilling soil and breaking plants | Block material |
+| `ARMOR_DURABILITY` | XP when armor item takes damage | Item material |
 
 ## XP Modifier
 
@@ -89,6 +93,24 @@ click_mode: ANY  # ANY, ON_BLOCK, ON_ENTITY, ON_AIR
 | `ON_BLOCK` | Only clicking on blocks |
 | `ON_ENTITY` | Only clicking on entities |
 | `ON_AIR` | Only clicking in air |
+
+## Slots
+
+```yaml
+slots: [] # Allow any slot
+slots:
+  - HAND # Limit to just main hand
+  # All possible types: HAND, OFF_HAND, HELMET, CHESTPLATE, LEGGINGS, BOOTS
+```
+
+| Type | Description |
+|------|-------------|
+| `HAND` | Main hand |
+| `OFF_HAND` | Off hand (only MC 1.9+) |
+| `HELMET` | Helmet/head armor slot |
+| `CHESTPLATE` | Chest/chestplate armor slot |
+| `LEGGINGS` | Leggings/legs armor slot |
+| `BOOTS` | Boots/feet armor slot |
 
 ## Default Profiles
 
