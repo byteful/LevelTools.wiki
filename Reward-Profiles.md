@@ -70,13 +70,13 @@ Runs a command as console.
 ```
 
 **Placeholders:**
-- `{player}` - Player name
-- `{level}` - New level
-- `{item}` - Item type
+- `{player}` (or `%player%`) - Player name
+
+> Only `{player}`/`%player%` is substituted for `command`, `player-command`, and `player-opcommand`. `{level}` and `{item}` are **not** replaced — those values are only known to the `enchant*` and `attribute` handlers via the YAML level key.
 
 ### player-command
 
-Runs a command as the player.
+Runs a command as the player. Same placeholder rules as `command`.
 
 ```yaml
 - "player-command spawn"
@@ -84,7 +84,7 @@ Runs a command as the player.
 
 ### player-opcommand
 
-Runs a command as the player with temporary OP permissions.
+Runs a command as the player with temporary OP permissions. Same placeholder rules as `command`.
 
 ```yaml
 - "player-opcommand specialplugin enchant"
@@ -105,67 +105,35 @@ See [Attribute Reference](https://minecraft.fandom.com/wiki/Attribute) for valid
 
 ## Default Profiles
 
+The plugin ships with seven reward profiles: `tools`, `swords`, `bows`, `crossbows`, `fishing_rods`, `tridents`, and `hoes`. See `reward_profiles.yml` for the full level table of each.
+
 ### tools
 
-Used by pickaxes, axes, and shovels.
-
-| Level | Rewards |
-|-------|---------|
-| 1 | Efficiency I |
-| 3 | Efficiency II |
-| 5 | Efficiency III |
-| 8 | Efficiency IV |
-| 10 | Efficiency V |
-| 11-15 | Unbreaking I-III |
-| 20 | Mending I |
-| 24-30 | Fortune I-III |
-| 40+ | Efficiency VI+ (beyond vanilla) |
-| 100 | Efficiency X, Fortune V |
+Used by pickaxes, axes, and shovels. See `reward_profiles.yml` for the full level table.
 
 ### swords
 
-Used by swords.
-
-| Level | Rewards |
-|-------|---------|
-| 1 | Sharpness I |
-| 3 | Sharpness II |
-| 5 | Sharpness III |
-| 8 | Sharpness IV |
-| 10 | Sharpness V |
-| 11-15 | Unbreaking I-III |
-| 20 | Mending I |
-| 24-30 | Looting I-III |
-| 40+ | Sharpness VI+ |
-| 100 | Sharpness X, Looting V |
+Used by swords. See `reward_profiles.yml` for the full level table.
 
 ### bows
 
-Used by bows and crossbows.
+Used by bows. See `reward_profiles.yml` for the full level table.
 
-| Level | Rewards |
-|-------|---------|
-| 1 | Power I |
-| 10 | Power V |
-| 11-15 | Unbreaking I-III |
-| 20 | Mending I |
-| 24-30 | Punch I-III |
-| 50 | Flame I |
-| 100 | Power X, Infinity I |
+### crossbows
+
+Used by crossbows. See `reward_profiles.yml` for the full level table.
 
 ### fishing_rods
 
-Used by fishing rods.
+Used by fishing rods. See `reward_profiles.yml` for the full level table.
 
-| Level | Rewards |
-|-------|---------|
-| 1 | Lure I |
-| 5 | Luck of the Sea I |
-| 10 | Lure II |
-| 15 | Unbreaking I |
-| 25 | Lure III |
-| 35 | Luck of the Sea III |
-| 50 | Mending I |
+### tridents
+
+Used by tridents. See `reward_profiles.yml` for the full level table.
+
+### hoes
+
+Used by hoes. See `reward_profiles.yml` for the full level table.
 
 ## Creating Custom Profiles
 

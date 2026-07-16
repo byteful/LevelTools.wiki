@@ -16,11 +16,12 @@ profiles:
     materials:
       - DIAMOND_PICKAXE
       - IRON_PICKAXE
-    trigger_profiles: # Order of application is top to bottom
+    trigger_profiles: # XP from all matching profiles is combined into one gain
       - block_mining
     reward_profile: tools
     display_profile: default
     max_level: 100
+    level_xp_formula: "100 + {current_level} * 100" # Optional
 ```
 
 ## Options
@@ -28,11 +29,11 @@ profiles:
 | Option | Description | Required |
 |--------|-------------|----------|
 | `materials` | List of item materials | Yes |
-| `trigger_profiles` | IDs from trigger_profiles.yml | Yes (at least one) |
+| `trigger_profiles` | List of IDs from trigger_profiles.yml. If several profiles match the same action, their XP is added together and granted as a single XP gain. A deprecated singular `trigger_profile` form exists in code but is not the supported usage. | Yes (at least one) |
 | `reward_profile` | ID from reward_profiles.yml | Yes |
 | `display_profile` | ID from display_profiles.yml | Yes |
-| `max_level` | Maximum level for these items | Yes |
-| `level_xp_formula` | Override global XP formula | No |
+| `max_level` | Maximum level for these items | No (defaults to 100, or inherited via `extends`) |
+| `level_xp_formula` | Override configured global and permission XP formulas | No |
 | `extends` | Inherit from another profile | No |
 
 ## Material Restriction
@@ -130,10 +131,22 @@ swords:
 bows:
   materials:
     - BOW
-    - CROSSBOW
   trigger_profiles: 
     - combat
   reward_profile: bows
+  display_profile: default
+  max_level: 100
+```
+
+### crossbows
+
+```yaml
+crossbows:
+  materials:
+    - CROSSBOW
+  trigger_profiles:
+    - combat
+  reward_profile: crossbows
   display_profile: default
   max_level: 100
 ```
@@ -148,7 +161,38 @@ fishing_rods:
     - fishing
   reward_profile: fishing_rods
   display_profile: default
-  max_level: 50
+  max_level: 100
+```
+
+### tridents
+
+```yaml
+tridents:
+  materials:
+    - TRIDENT
+  trigger_profiles:
+    - combat
+  reward_profile: tridents
+  display_profile: default
+  max_level: 100
+```
+
+### hoes
+
+```yaml
+hoes:
+  materials:
+    - WOODEN_HOE
+    - STONE_HOE
+    - IRON_HOE
+    - GOLDEN_HOE
+    - DIAMOND_HOE
+    - NETHERITE_HOE
+  trigger_profiles:
+    - farming
+  reward_profile: hoes
+  display_profile: default
+  max_level: 100
 ```
 
 ## Profile Inheritance
@@ -181,7 +225,7 @@ The `netherite_pickaxes` profile inherits `trigger_profiles`, `reward_profile`, 
 
 ## Custom XP Formula
 
-Override the global `level_xp_formula` for specific item types:
+Override configured `xp_formulas` for specific item types:
 
 ```yaml
 legendary_swords:
@@ -195,15 +239,27 @@ legendary_swords:
   level_xp_formula: "500 + {current_level} * 250"  # Harder to level
 ```
 
+Item profile formulas take priority over both the global formula and permission-selected formulas from `config.yml`.
+
+Formula priority:
+
+1. This profile's `level_xp_formula`
+2. First matching `leveltools.formula.<id>` permission formula from `config.yml`
+3. `xp_formulas.global`
+
+If a parent profile has `level_xp_formula`, child profiles inherit it unless they define their own.
+
+Like the formulas in `config.yml`, `level_xp_formula` must return a positive value for every level from 0 to 1000. Profiles with an invalid formula are rejected with an error when profiles load.
+
 ## Creating Custom Profiles
 
-### Example: Hoes
+### Example: Shears
 
 First, create a trigger profile in `trigger_profiles.yml`:
 
 ```yaml
 profiles:
-  farming:
+  shearing:
     type: BLOCK_BREAK
     xp_modifier:
       default:
@@ -212,16 +268,19 @@ profiles:
     filter:
       type: WHITELIST
       list:
-        - "WHEAT"
-        - "POTATOES"
-        - "CARROTS"
+        - "GRASS"
+        - "TALL_GRASS"
+        - "FERN"
+        - "LARGE_FERN"
+        - "COBWEB"
+        - "OAK_LEAVES"
 ```
 
 Then create a reward profile in `reward_profiles.yml`:
 
 ```yaml
 profiles:
-  hoes:
+  shears:
     levels:
       5:
         - "enchant2 efficiency 1"
@@ -237,33 +296,14 @@ Finally, add the item profile in `item_profiles.yml`:
 
 ```yaml
 profiles:
-  hoes:
+  shears:
     materials:
-      - WOODEN_HOE
-      - STONE_HOE
-      - IRON_HOE
-      - GOLDEN_HOE
-      - DIAMOND_HOE
-      - NETHERITE_HOE
-    trigger_profiles: 
-      - farming
-    reward_profile: hoes
+      - SHEARS
+    trigger_profiles:
+      - shearing
+    reward_profile: shears
     display_profile: default
     max_level: 50
-```
-
-### Example: Tridents
-
-```yaml
-profiles:
-  tridents:
-    materials:
-      - TRIDENT
-    trigger_profiles: 
-      - combat
-    reward_profile: tridents  # Create in reward_profiles.yml
-    display_profile: default
-    max_level: 75
 ```
 
 ### Example: Shields
@@ -273,10 +313,10 @@ profiles:
   shields:
     materials:
       - SHIELD
-    trigger_profiles: 
-      - right_click_block  # Custom trigger
+    trigger_profiles:
+      - right_click  # define a custom RIGHT_CLICK trigger profile in trigger_profiles.yml
     reward_profile: shields
-    display_profile: minimal
+    display_profile: default
     max_level: 30
 ```
 

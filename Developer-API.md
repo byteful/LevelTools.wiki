@@ -1,6 +1,6 @@
 # Developer API
 
-This guide explains how to integrate with LevelTools from your own plugins. You can register custom triggers, profiles, and hook into the plugin lifecycle.
+How to integrate with LevelTools from another plugin: register custom triggers, register profiles at runtime, and hook into the plugin lifecycle.
 
 ## Table of Contents
 
@@ -15,11 +15,11 @@ This guide explains how to integrate with LevelTools from your own plugins. You 
 
 ## Getting Started
 
-LevelTools provides a developer API for external plugins to:
+The API surface covers three areas:
 
-1. **Register custom triggers** - Define new ways for tools to gain XP
-2. **Register profiles at runtime** - Add trigger, reward, display, and item profiles programmatically
-3. **Hook into lifecycle events** - Know when LevelTools is ready for registration
+1. **Custom triggers** — new ways for tools to gain XP.
+2. **Runtime profile registration** — add trigger, reward, display, and item profiles in code.
+3. **Lifecycle events** — know when LevelTools is ready for registration, and react to XP / level changes.
 
 ### Quick Example
 
@@ -41,17 +41,17 @@ public class MyPlugin extends JavaPlugin{
 
     private void registerProfiles() {
         // Create and register a trigger profile
-        TriggerProfile triggerProfile = TriggerProfile.builder("crop_harvesting")
+        TriggerProfile cropHarvesting = TriggerProfile.builder("crop_harvesting")
             .triggerId("crop_harvest")
             .xpModifier(new XpModifierConfig(1.0, 3.0, Map.of()))
             .build();
 
-        LevelToolsAPI.registerTriggerProfile(triggerProfile);
+        LevelToolsAPI.registerTriggerProfile(cropHarvesting);
 
         // Create and register an item profile
         ItemProfile itemProfile = ItemProfile.builder("custom_hoes")
             .materials(Set.of(Material.DIAMOND_HOE, Material.NETHERITE_HOE))
-            .triggerProfile("crop_harvesting")
+            .triggerProfiles(List.of("crop_harvesting"))
             .rewardProfile("tools")  // Use existing reward profile
             .displayProfile("default") // Use existing display profile
             .maxLevel(50)
@@ -152,6 +152,8 @@ Triggers define **how** a tool gains XP. LevelTools includes built-in triggers f
 | `right_click` | Right-click actions |
 | `left_click` | Left-click actions |
 | `consume` | Consuming items |
+| `farming` | Harvesting fully-grown crops |
+| `armor_durability` | Armor taking durability damage |
 
 ### Creating a Custom Trigger
 
@@ -272,16 +274,16 @@ RegistrationResult result = LevelToolsAPI.registerTriggerProfile(triggerProfile)
 ```java
 Map<Integer, List<RewardEntry>> rewards = new HashMap<>();
 
-// Level 5 rewards
+// RewardEntry(type, arguments[], rawString)
+// `arguments[0]` is the handler keyword; remaining entries are passed to the handler.
 rewards.put(5, List.of(
-    new RewardEntry(RewardType.ENCHANT, "EFFICIENCY", "1"),
-    new RewardEntry(RewardType.COMMAND, "give {player} diamond 1")
+    new RewardEntry(RewardType.ENCHANT, new String[]{"enchant", "efficiency", "1"}, "enchant efficiency 1"),
+    new RewardEntry(RewardType.COMMAND, new String[]{"command", "give", "{player}", "diamond", "1"}, "command give {player} diamond 1")
 ));
 
-// Level 10 rewards
 rewards.put(10, List.of(
-    new RewardEntry(RewardType.ENCHANT, "EFFICIENCY", "2"),
-    new RewardEntry(RewardType.ENCHANT, "UNBREAKING", "1")
+    new RewardEntry(RewardType.ENCHANT, new String[]{"enchant", "efficiency", "2"}, "enchant efficiency 2"),
+    new RewardEntry(RewardType.ENCHANT, new String[]{"enchant", "unbreaking", "1"}, "enchant unbreaking 1")
 ));
 
 RewardProfile rewardProfile = new RewardProfile("my_rewards", rewards);
@@ -298,13 +300,16 @@ DisplayProfile displayProfile = DisplayProfile.builder("my_display")
         "&7Level: &b{level}",
         "&7XP: &b{xp}&7/&b{max_xp}"
     )))
-    .progressBar(new ProgressBarConfig(
-        "&a", // Filled color
-        "&7", // Empty color
-        "|",  // Filled char
-        "|",  // Empty char
-        20    // Length
-    ))
+    .progressBar(ProgressBarConfig.builder()
+        .totalBars(20)
+        .barSymbol('|')
+        .prefixSymbol('[')
+        .suffixSymbol(']')
+        .prefixColor('8')
+        .suffixColor('8')
+        .completedColor('a')
+        .placeholderColor('7')
+        .build())
     .build();
 
 LevelToolsAPI.registerDisplayProfile(displayProfile);
@@ -322,7 +327,7 @@ ItemProfile itemProfile = ItemProfile.builder("farming_hoes")
         Material.DIAMOND_HOE,
         Material.NETHERITE_HOE
     ))
-    .triggerProfile("my_trigger_profile")  // Reference to trigger profile
+    .triggerProfiles(List.of("my_trigger_profile"))  // One or more trigger profile ids
     .rewardProfile("my_rewards")           // Reference to reward profile
     .displayProfile("my_display")          // Reference to display profile
     .maxLevel(100)
@@ -443,10 +448,13 @@ Fired when XP is about to be added (cancellable).
 
 ```java
 Player getPlayer()
-ItemStack getItem()
+LevelToolsItem getItem()
+double getInitialXp()
 double getNewXp()
 void setNewXp(double)
 boolean isModified()
+boolean isCancelled()
+void setCancelled(boolean)
 ```
 
 #### LevelToolsLevelIncreaseEvent
@@ -455,9 +463,25 @@ Fired when a level-up occurs (cancellable).
 
 ```java
 Player getPlayer()
-ItemStack getItem()
+LevelToolsItem getItem()
 int getNewLevel()
 void setNewLevel(int)
+boolean isCancelled()
+void setCancelled(boolean)
+```
+
+#### LevelToolsItem methods
+
+`getItem()` on the events above returns a `LevelToolsItem`, which exposes:
+
+```java
+int getLevel()
+void setLevel(int)
+double getXp()
+void setXp(double)
+ItemStack getItemStack()
+int getLastHandledReward()
+void setLastHandledReward(int)
 ```
 
 ---

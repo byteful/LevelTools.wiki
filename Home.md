@@ -1,6 +1,6 @@
 # LevelTools Wiki
 
-Welcome to the LevelTools wiki! This wiki contains detailed documentation for all configuration files.
+Documentation for LevelTools configuration files.
 
 ## Quick Links
 
@@ -13,7 +13,9 @@ Welcome to the LevelTools wiki! This wiki contains detailed documentation for al
 
 ## Overview
 
-LevelTools v2.0 introduces a modular profile-based configuration system. Instead of hardcoded tool types, you can now configure any item to level up with custom triggers, rewards, and displays.
+LevelTools v2.0 introduces a profile-based configuration system. Any item can be configured to level up with custom triggers, rewards, and displays.
+
+LevelTools v2.2 adds configurable named XP formulas, permission-selected XP formulas, the `ARMOR_DURABILITY` trigger, optional enchanted-book blocking for LevelTools items, and updated default farming behavior for fully grown crops.
 
 ### Profile System
 
@@ -35,14 +37,19 @@ LevelTools uses 4 types of profiles that work together:
 
 ### Default Setup
 
-Out of the box, LevelTools supports:
+Shipped default item profiles (all `max_level: 100`):
 - Pickaxes, Axes, Shovels (block mining)
-- Swords, Bows, Crossbows (combat)
+- Swords (combat)
+- Bows, Crossbows (combat)
 - Fishing Rods (fishing)
+- Tridents (combat)
+- Hoes (farming)
 
 ## Migration from v1
 
 If you're upgrading from LevelTools v1.x, your old config will be automatically backed up to `old_config.yml` and migrated to the new profile system. Your existing settings are preserved.
+
+If you're upgrading from an earlier v2.x release, the old root `level_xp_formula` setting is moved into `xp_formulas.global` automatically.
 
 ## Support
 

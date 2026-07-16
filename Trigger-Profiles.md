@@ -44,6 +44,23 @@ profiles:
 | `FARMING` | XP when tilling soil and breaking plants | Block material |
 | `ARMOR_DURABILITY` | XP when armor item takes damage | Item material |
 
+### ARMOR_DURABILITY Notes
+
+Fires when an armor item takes durability damage. The filter applies to the armor item's own material (the item being worn). Typical slots: `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`.
+
+### FARMING Notes
+
+The `FARMING` trigger handles tilling soil and harvesting mature crop-like blocks. Immature crops do not give farming XP.
+
+If `playerPlacedBlocks` is `false`, fully grown crop-like farming sources can still give farming XP by default through this main config option:
+
+```yaml
+farming:
+  ignore_player_placed_blocks_for_fully_grown_crops: true
+```
+
+This only affects farming XP. Normal `BLOCK_BREAK` XP for player-placed blocks remains blocked.
+
 ## XP Modifier
 
 Defines the random XP range given per action.
@@ -96,17 +113,18 @@ click_mode: ANY  # ANY, ON_BLOCK, ON_ENTITY, ON_AIR
 
 ## Slots
 
+Valid slot names: `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`, `HAND`, `OFF_HAND`. Other names are ignored.
+
 ```yaml
 slots: [] # Allow any slot
 slots:
   - HAND # Limit to just main hand
-  # All possible types: HAND, OFF_HAND, HELMET, CHESTPLATE, LEGGINGS, BOOTS
 ```
 
 | Type | Description |
 |------|-------------|
 | `HAND` | Main hand |
-| `OFF_HAND` | Off hand (only MC 1.9+) |
+| `OFF_HAND` | Off hand |
 | `HELMET` | Helmet/head armor slot |
 | `CHESTPLATE` | Chest/chestplate armor slot |
 | `LEGGINGS` | Leggings/legs armor slot |
@@ -133,9 +151,19 @@ block_mining:
     type: BLACKLIST
     list:
       - "FIRE"
-      - "TORCH"
+      - "SOUL_FIRE"
+      - "CRIMSON_FUNGUS"
+      - "BROWN_MUSHROOM"
+      - "RED_MUSHROOM"
+      - "CRIMSON_ROOTS"
       - "GRASS"
-      # ... (filters out decorative blocks)
+      - "TALL_GRASS"
+      - "SEAGRASS"
+      - "TORCH"
+      - "FERN"
+      - "LARGE_FERN"
+      - "SUNFLOWER"
+      - "CORNFLOWER"
 ```
 
 ### combat
@@ -179,36 +207,89 @@ fishing:
     list: []
 ```
 
+### farming
+
+Used by hoes. Gains XP from tilling soil and harvesting mature crops.
+
+```yaml
+farming:
+  type: FARMING
+  xp_modifier:
+    default:
+      min: 1.0
+      max: 2.0
+    custom:
+      TILL:
+        min: 0.5
+        max: 1.0
+      WHEAT:
+        min: 1.0
+        max: 2.0
+      CARROTS:
+        min: 1.0
+        max: 2.0
+      POTATOES:
+        min: 1.0
+        max: 2.0
+      BEETROOTS:
+        min: 1.5
+        max: 2.5
+      NETHER_WART:
+        min: 2.0
+        max: 3.0
+      MELON:
+        min: 1.5
+        max: 2.5
+      PUMPKIN:
+        min: 1.5
+        max: 2.5
+      COCOA:
+        min: 1.5
+        max: 2.5
+      SWEET_BERRY_BUSH:
+        min: 1.0
+        max: 1.5
+  filter:
+    type: WHITELIST
+    list:
+      - "TILL"
+      - "WHEAT"
+      - "CARROTS"
+      - "POTATOES"
+      - "BEETROOTS"
+      - "NETHER_WART"
+      - "COCOA"
+      - "SWEET_BERRY_BUSH"
+      - "MELON"
+      - "PUMPKIN"
+      - "SUGAR_CANE"
+      - "BAMBOO"
+      - "CACTUS"
+      - "KELP"
+      - "KELP_PLANT"
+      - "BROWN_MUSHROOM"
+      - "RED_MUSHROOM"
+```
+
 ## Creating Custom Profiles
 
-Example: Hoe trigger for farming (THIS IS NOW OUTDATED, BUT EXAMPLE IS STILL USEFUL. FARMING TRIGGER TYPE IS MORE USEFUL.)
+Example: custom mining trigger with higher diamond ore XP:
 
 ```yaml
 profiles:
-  farming:
+  rich_mining:
     type: BLOCK_BREAK
     xp_modifier:
       default:
         min: 1.0
         max: 2.0
       custom:
-        WHEAT:
-          min: 2.0
-          max: 4.0
-        POTATOES:
-          min: 2.0
-          max: 4.0
-        CARROTS:
-          min: 2.0
-          max: 4.0
+        DIAMOND_ORE:
+          min: 5.0
+          max: 10.0
     filter:
-      type: WHITELIST
-      list:
-        - "WHEAT"
-        - "POTATOES"
-        - "CARROTS"
-        - "BEETROOTS"
-        - "NETHER_WART"
+      type: BLACKLIST
+      list: []
 ```
 
 ## Reference Links

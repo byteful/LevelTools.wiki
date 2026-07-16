@@ -39,7 +39,7 @@ profiles:
 
 ## Placeholders
 
-Available in all text fields:
+Available in all text fields (`name.text`, `action_bar.text`, `lore.lines`):
 
 | Placeholder | Description | Example |
 |-------------|-------------|---------|
@@ -47,18 +47,27 @@ Available in all text fields:
 | `{xp}` | Current XP (raw number) | `1523.45` |
 | `{max_xp}` | XP needed for next level | `1600` |
 | `{xp_formatted}` | Current XP with suffixes | `1.52K` |
-| `{max_xp_formatted}` | Max XP with suffixes | `1.6K` |
-| `{progress_bar}` | Visual progress bar | `[\|\|\|\|\|\|\|\|------]` |
+| `{max_xp_formatted}` | Max XP with suffixes | `1.60K` |
+| `{progress_bar}` | Rendered progress bar string | `[\|\|\|\|\|\|\|\|------]` |
 | `{item}` | Original item name | `Diamond Pickaxe` |
+
+### PlaceholderAPI
+
+If PlaceholderAPI is installed, the following placeholders resolve against the item in the player's main hand:
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%leveltools_level%` | Current item level, or `N/A` if not a supported tool |
+| `%leveltools_xp%` | Current item XP (raw double) |
+| `%leveltools_max_xp%` | XP required for the next level |
+| `%leveltools_progress_bar%` | Rendered progress bar from the item's display profile |
+| `%leveltools_progress%` | Percent 0-100 (one decimal place) |
+| `%leveltools_item_profile%` | Item profile id, or `N/A` |
+| `%leveltools_max_level%` | Profile max level, or `N/A` |
 
 ### Number Formatting
 
-Large numbers are automatically formatted with suffixes:
-- **K** - Thousands (1,000)
-- **M** - Millions (1,000,000)
-- **B** - Billions (1,000,000,000)
-
-Examples: `1.5K`, `2.3M`, `1.1B`
+Large numbers are formatted with two decimal places and a suffix: `K` (thousands), `M` (millions), `B` (billions), `T` (trillions), `Q` (quadrillions). Examples: `1.50K`, `2.30M`, `1.10B`.
 
 ## Display Options
 
@@ -123,38 +132,15 @@ progress_bar:
 
 ### Color Codes
 
-Use Minecraft color codes (without `&`):
-
-| Code | Color |
-|------|-------|
-| 0 | Black |
-| 1 | Dark Blue |
-| 2 | Dark Green |
-| 3 | Dark Aqua |
-| 4 | Dark Red |
-| 5 | Dark Purple |
-| 6 | Gold |
-| 7 | Gray |
-| 8 | Dark Gray |
-| 9 | Blue |
-| a | Green |
-| b | Aqua |
-| c | Red |
-| d | Light Purple |
-| e | Yellow |
-| f | White |
+Progress bar color fields take a single Minecraft color code character (without `&`), e.g. `e` for yellow or `8` for dark gray. Standard Minecraft color codes (`&0`-`&f`, `&l`, `&n`, `&o`, `&r`) apply in any text field.
 
 ### Example Output
 
-With default settings at 60% progress:
-```
-[||||||||||||||||||||||||||||||-------------------]
-```
-(Yellow filled bars, gray empty bars)
+The same `bar_symbol` is used for both filled and empty segments; only the color changes. With default settings at 60% progress, all 50 bars are rendered with `completed_color` for the first 30 and `placeholder_color` for the remaining 20.
 
 ## Default Profile
 
-The `default` profile provides a clean, minimal display:
+The `default` profile:
 
 - **Name**: Disabled (preserves original item names)
 - **Action Bar**: Shows progress bar with XP
